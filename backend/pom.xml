@@ -37,7 +37,11 @@
     <artifactId>jjwt-api</artifactId>
     <version>${jjwt.version}</version>
 </dependency>
-
+<dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>3.2.1</version>
+</dependency>
 <!-- JWT Implementacion -->
 <dependency>
     <groupId>io.jsonwebtoken</groupId>
