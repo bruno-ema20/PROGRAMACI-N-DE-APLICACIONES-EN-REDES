@@ -36,6 +36,7 @@ import { CitaList } from './features/citas/cita-list/cita-list';
 import { CitaForm } from './features/citas/cita-form/cita-form';
 
 import { CitaDetail } from './features/citas/cita-detail/cita-detail';
+import { MisCitas } from './features/citas/mis-citas/mis-citas';
 export const routes: Routes = [
 
   {
@@ -163,7 +164,7 @@ export const routes: Routes = [
 
       {
         path: 'mis-citas',
-        component: Placeholder,
+        component: MisCitas,
         canActivate: [roleGuard(['MEDICO'])],
         data: { title: 'Mis citas' }
       },

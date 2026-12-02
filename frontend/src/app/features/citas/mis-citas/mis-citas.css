@@ -1,0 +1,123 @@
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.appointment-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-secondary);
+}
+
+.stat-item span {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.stat-item strong {
+  font-size: 30px;
+  color: var(--color-primary);
+}
+
+.pending strong {
+  color: var(--color-warning);
+}
+
+.attended strong {
+  color: var(--color-success);
+}
+
+.cancelled strong {
+  color: var(--color-danger);
+}
+
+.appointment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.appointment-filters .form-group {
+  flex: 1;
+  min-width: 140px;
+  margin-bottom: 0;
+}
+
+.appointment-filters .form-group:first-child {
+  flex: 2;
+  min-width: 220px;
+}
+
+.date-cell {
+  white-space: nowrap;
+}
+
+.reason-cell {
+  min-width: 150px;
+  max-width: 300px;
+  overflow-wrap: anywhere;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.table-actions .btn {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.table-actions img {
+  width: 16px;
+  height: 16px;
+}
+
+.card {
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+
+  .appointment-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .appointment-stats {
+    gap: 10px;
+  }
+
+  .stat-item {
+    padding: 16px;
+  }
+
+  .appointment-filters .form-group {
+    flex-basis: 100%;
+  }
+
+}
