@@ -27,7 +27,7 @@ import {
 } from '../../models/medico.model';
 
 import { PacienteRequest } from '../../models/paciente.model';
-
+import { SessionService } from './session.service';
 import {
   CitaRequest,
   CitaEstadoRequest
@@ -36,7 +36,7 @@ import {
 describe('Servicios HTTP - Agenda Médica', () => {
 
   let httpTesting: HttpTestingController;
-
+let session: SessionService;
   let auth: AuthService;
   let medico: MedicoService;
   let paciente: PacienteService;
@@ -85,8 +85,8 @@ describe('Servicios HTTP - Agenda Médica', () => {
   const estadoRequest: CitaEstadoRequest = {
     estado: 'ATENDIDA'
   };
-
   beforeEach(() => {
+    sessionStorage.clear();
 
     TestBed.configureTestingModule({
       providers: [
@@ -102,10 +102,11 @@ describe('Servicios HTTP - Agenda Médica', () => {
     paciente = TestBed.inject(PacienteService);
     cita = TestBed.inject(CitaService);
 
+    session = TestBed.inject(SessionService);
   });
-
   afterEach(() => {
     httpTesting.verify();
+      session.cerrarSesion();
   });
 
   function verificarSolicitud(
@@ -131,9 +132,32 @@ describe('Servicios HTTP - Agenda Médica', () => {
         status: 204,
         statusText: 'No Content'
       });
-    } else {
-      req.flush({});
-    }
+    } else if (ruta === '/auth/login') {
+
+    req.flush({
+      token: 'jwt-token-prueba',
+      tipo: 'Bearer',
+      id: 1,
+      username: 'admin',
+      rol: 'ADMIN',
+      expiresIn: 3600
+    });
+
+  } else if (ruta === '/auth/me') {
+
+    req.flush({
+      id: 1,
+      username: 'admin',
+      rol: 'ADMIN',
+      activo: true
+    });
+
+  } else {
+
+    req.flush({});
+
+  }
+
 
     expect(respuestaRecibida).toBe(true);
   }

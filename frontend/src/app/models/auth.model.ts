@@ -1,5 +1,5 @@
 
-import { Rol } from './usuario.model';
+import { Rol, UsuarioResponse } from './usuario.model';
 
 export interface LoginRequest {
   username: string;
@@ -13,4 +13,10 @@ export interface LoginResponse {
   username: string;
   rol: Rol;
   expiresIn: number;
+}
+
+export interface AuthSession {
+  token: string;
+  usuario: UsuarioResponse;
+  expiresAt: number;
 }
