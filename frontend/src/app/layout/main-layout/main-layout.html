@@ -1,0 +1,41 @@
+
+<div class="layout">
+
+  @if (menuAbierto()) {
+
+    <button
+      type="button"
+      class="overlay"
+      aria-label="Cerrar menú"
+      (click)="menuAbierto.set(false)"
+    ></button>
+
+  }
+
+  <div
+    class="sidebar-container"
+    [class.open]="menuAbierto()"
+  >
+
+    <app-sidebar
+      (cerrarMenu)="menuAbierto.set(false)"
+    />
+
+  </div>
+
+  <div class="main-container">
+
+    <app-header
+      [titulo]="titulo()"
+      (abrirMenu)="menuAbierto.set(true)"
+    />
+
+    <main class="content">
+
+      <router-outlet />
+
+    </main>
+
+  </div>
+
+</div>

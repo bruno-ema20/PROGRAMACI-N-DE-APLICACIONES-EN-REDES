@@ -1,0 +1,41 @@
+
+<header class="header">
+
+  <div class="header-left">
+
+    <button
+      type="button"
+      class="menu-button"
+      aria-label="Abrir menú"
+      (click)="abrirMenu.emit()"
+    >
+      <img src="icons/menu.svg" alt="">
+    </button>
+
+    <h1 class="page-title">
+      {{ titulo() }}
+    </h1>
+
+  </div>
+
+  <div class="user-profile">
+
+    <div class="avatar">
+      {{ inicial() }}
+    </div>
+
+    <div class="user-info">
+
+      <span class="username">
+        {{ session.usuario()?.username }}
+      </span>
+
+      <span class="role">
+        {{ nombreRol() }}
+      </span>
+
+    </div>
+
+  </div>
+
+</header>

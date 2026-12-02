@@ -1,42 +1,46 @@
 
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
 import { App } from './app';
 
 describe('App', () => {
 
   beforeEach(async () => {
+
     await TestBed.configureTestingModule({
+
       imports: [App],
+
+      providers: [
+        provideRouter([])
+      ]
+
     }).compileComponents();
+
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
+  it('debe crear la aplicacion', () => {
 
-    expect(app).toBeTruthy();
+    const fixture = TestBed.createComponent(App);
+
+    expect(fixture.componentInstance).toBeTruthy();
+
   });
 
-  it('should render the Agenda Médica title', async () => {
+  it('debe renderizar el RouterOutlet principal', () => {
+
     const fixture = TestBed.createComponent(App);
 
-    await fixture.whenStable();
+    fixture.detectChanges();
 
-    const compiled = fixture.nativeElement as HTMLElement;
+    const elemento =
+      fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('h1')?.textContent)
-      .toContain('Agenda Médica');
-  });
+    expect(
+      elemento.querySelector('router-outlet')
+    ).not.toBeNull();
 
-  it('should display the initialization message', async () => {
-    const fixture = TestBed.createComponent(App);
-
-    await fixture.whenStable();
-
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.querySelector('.welcome-status')?.textContent)
-      .toContain('Frontend inicializado correctamente');
   });
 
 });

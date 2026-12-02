@@ -1,0 +1,9 @@
+<span
+  class="status-badge"
+  [class.pendiente]="estado() === 'PENDIENTE'"
+  [class.atendida]="estado() === 'ATENDIDA'"
+  [class.cancelada]="estado() === 'CANCELADA'"
+>
+  <span class="status-dot"></span>
+  {{ etiqueta() }}
+</span>

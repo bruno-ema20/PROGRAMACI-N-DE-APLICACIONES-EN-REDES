@@ -1,0 +1,119 @@
+
+<main class="login-page">
+
+  <section class="login-card">
+
+    <div class="login-brand">
+
+      <img src="favicon.svg" alt="Agenda Médica">
+
+      <h1>Agenda Médica</h1>
+
+      <p>Ingresa tus credenciales para continuar.</p>
+
+    </div>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="iniciarSesion()"
+    >
+
+      @if (error()) {
+
+        <div class="alert alert-error" role="alert">
+          {{ error() }}
+        </div>
+
+      }
+
+      <div class="form-group">
+
+        <label for="username">
+          Usuario
+        </label>
+
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Ingresa tu usuario"
+          autocomplete="username"
+        >
+
+        @if (
+          formulario.controls.username.touched &&
+          formulario.controls.username.invalid
+        ) {
+
+          <span class="field-error">
+            Ingresa un usuario válido.
+          </span>
+
+        }
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="password">
+          Contraseña
+        </label>
+
+        <div class="password-container">
+
+          <input
+            id="password"
+            [type]="mostrarPassword() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Ingresa tu contraseña"
+            autocomplete="current-password"
+          >
+
+          <button
+            type="button"
+            class="password-toggle"
+            [attr.aria-label]="mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            (click)="mostrarPassword.set(!mostrarPassword())"
+          >
+
+            <img
+              [src]="mostrarPassword() ? 'icons/eye-off.svg' : 'icons/eye.svg'"
+              alt=""
+            >
+
+          </button>
+
+        </div>
+
+        @if (
+          formulario.controls.password.touched &&
+          formulario.controls.password.invalid
+        ) {
+
+          <span class="field-error">
+            La contraseña es obligatoria.
+          </span>
+
+        }
+
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary login-button"
+        [disabled]="cargando()"
+      >
+
+        {{ cargando() ? 'Ingresando...' : 'Iniciar sesión' }}
+
+      </button>
+
+    </form>
+
+    <footer class="login-footer">
+      Sistema de Gestión de Citas Médicas
+    </footer>
+
+  </section>
+
+</main>

@@ -1,0 +1,39 @@
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 65vh;
+  text-align: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.error-icon {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-warning-light);
+}
+
+.error-icon img {
+  width: 36px;
+  height: 36px;
+}
+
+.error-code {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.error-page h2 {
+  font-size: 24px;
+}
+
+.error-page p {
+  color: var(--color-text-secondary);
+  max-width: 400px;
+}

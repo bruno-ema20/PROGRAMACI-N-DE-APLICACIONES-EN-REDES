@@ -1,0 +1,74 @@
+
+<aside class="sidebar">
+
+  <div class="brand">
+
+    <img
+      src="favicon.svg"
+      alt=""
+      class="brand-logo"
+    >
+
+    <div>
+      <span class="brand-title">Agenda Médica</span>
+      <span class="brand-subtitle">Gestión de citas</span>
+    </div>
+
+  </div>
+
+  <div class="menu-label">
+    MENÚ PRINCIPAL
+  </div>
+
+  <nav class="navigation" aria-label="Menú principal">
+
+    @for (item of menuItems(); track item.route) {
+
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+        class="nav-link"
+        (click)="cerrarMenu.emit()"
+      >
+
+        <img
+          [src]="'icons/' + item.icon + '.svg'"
+          alt=""
+          class="nav-icon"
+        >
+
+        <span>{{ item.label }}</span>
+
+      </a>
+
+    }
+
+  </nav>
+
+  <div class="sidebar-footer">
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()"
+    >
+
+      <img
+        src="icons/log-out.svg"
+        alt=""
+        class="nav-icon"
+      >
+
+      <span>Cerrar sesión</span>
+
+    </button>
+
+    <span class="version">
+      Agenda Médica · v1.0
+    </span>
+
+  </div>
+
+</aside>
