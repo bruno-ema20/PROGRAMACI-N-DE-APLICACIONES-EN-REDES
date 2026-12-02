@@ -1,0 +1,284 @@
+
+<section class="module-page">
+
+  <div class="page-heading">
+
+    <div>
+
+      <span class="page-eyebrow">
+        ADMINISTRACIÓN
+      </span>
+
+      <h2>Gestión de médicos</h2>
+
+      <p>
+        Administra los profesionales y sus cuentas de acceso.
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/medicos/nuevo"
+      class="btn btn-primary"
+    >
+
+      <img src="icons/plus.svg" alt="">
+
+      Nuevo médico
+
+    </a>
+
+  </div>
+
+  @if (exito()) {
+
+    <div class="alert alert-success" role="status">
+      {{ exito() }}
+    </div>
+
+  }
+
+  @if (errorOperacion()) {
+
+    <div class="alert alert-error" role="alert">
+      {{ errorOperacion() }}
+    </div>
+
+  }
+
+  <article class="card">
+
+    @if (cargando()) {
+
+      <app-loading mensaje="Cargando médicos..." />
+
+    } @else if (error()) {
+
+      <div class="module-error">
+
+        <div class="alert alert-error" role="alert">
+          {{ error() }}
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="cargarMedicos()"
+        >
+          Reintentar
+        </button>
+
+      </div>
+
+    } @else {
+
+      <div class="list-toolbar">
+
+        <div class="search-box">
+
+          <img src="icons/search.svg" alt="">
+
+          <input
+            type="search"
+            placeholder="Buscar médico..."
+            aria-label="Buscar médico"
+            [value]="busqueda()"
+            (input)="actualizarBusqueda($event)"
+          >
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cargarMedicos()"
+        >
+
+          <img src="icons/refresh-cw.svg" alt="">
+
+          Actualizar
+
+        </button>
+
+      </div>
+
+      <p class="result-count">
+
+        {{ medicosFiltrados().length }}
+        de {{ medicos().length }} médicos
+
+      </p>
+
+      @if (medicos().length === 0) {
+
+        <app-empty-state
+          titulo="No hay médicos registrados"
+          mensaje="Registra el primer médico para comenzar."
+        />
+
+      } @else if (medicosFiltrados().length === 0) {
+
+        <app-empty-state
+          titulo="No se encontraron resultados"
+          mensaje="Intenta buscar con otro nombre o especialidad."
+        />
+
+        <div class="center-actions">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="limpiarBusqueda()"
+          >
+            Limpiar búsqueda
+          </button>
+
+        </div>
+
+      } @else {
+
+        <div class="table-container">
+
+          <table class="data-table">
+
+            <thead>
+
+              <tr>
+
+                <th>Profesional</th>
+                <th>Especialidad</th>
+                <th>Registro</th>
+                <th>Teléfono</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (medico of medicosFiltrados(); track medico.id) {
+
+                <tr>
+
+                  <td>
+
+                    <div class="person-cell">
+
+                      <div class="person-avatar">
+
+                        {{ medico.nombre.charAt(0) }}
+                        {{ medico.apellido.charAt(0) }}
+
+                      </div>
+
+                      <div>
+
+                        <strong>
+                          {{ medico.nombre }}
+                          {{ medico.apellido }}
+                        </strong>
+
+                        <span class="cell-secondary">
+                          {{ medico.username }}
+                        </span>
+
+                      </div>
+
+                    </div>
+
+                  </td>
+
+                  <td>{{ medico.especialidad }}</td>
+
+                  <td>{{ medico.registroProfesional }}</td>
+
+                  <td>{{ medico.telefono || '—' }}</td>
+
+                  <td>
+
+                    <span
+                      class="account-status"
+                      [class.active]="medico.activo"
+                      [class.inactive]="!medico.activo"
+                    >
+
+                      {{ medico.activo ? 'Activo' : 'Inactivo' }}
+
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    <div class="table-actions">
+
+                      <a
+                        [routerLink]="['/medicos', medico.id]"
+                        class="icon-action"
+                        title="Ver detalle"
+                        [attr.aria-label]="'Ver médico ' + medico.nombre"
+                      >
+
+                        <img src="icons/eye.svg" alt="">
+
+                      </a>
+
+                      <a
+                        [routerLink]="['/medicos', medico.id, 'editar']"
+                        class="icon-action"
+                        title="Editar"
+                        [attr.aria-label]="'Editar médico ' + medico.nombre"
+                      >
+
+                        <img src="icons/pencil.svg" alt="">
+
+                      </a>
+
+                      <button
+                        type="button"
+                        class="icon-action danger-action"
+                        title="Eliminar"
+                        [attr.aria-label]="'Eliminar médico ' + medico.nombre"
+                        (click)="solicitarEliminacion(medico)"
+                      >
+
+                        <img src="icons/trash-2.svg" alt="">
+
+                      </button>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+    }
+
+  </article>
+
+</section>
+
+@if (medicoSeleccionado(); as medico) {
+
+  <app-confirm-dialog
+    titulo="¿Eliminar médico?"
+    [mensaje]="'Se eliminará a ' + medico.nombre + ' ' + medico.apellido + ' y su cuenta de acceso. Esta operación no se puede deshacer.'"
+    textoConfirmar="Eliminar médico"
+    [procesando]="eliminando()"
+    (confirmar)="confirmarEliminacion()"
+    (cancelar)="cancelarEliminacion()"
+  />
+
+}

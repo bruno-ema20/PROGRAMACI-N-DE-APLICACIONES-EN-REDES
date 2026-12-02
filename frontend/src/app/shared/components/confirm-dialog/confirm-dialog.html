@@ -1,0 +1,49 @@
+
+<dialog
+  #dialogo
+  class="confirm-dialog"
+  aria-labelledby="confirm-dialog-title"
+  aria-describedby="confirm-dialog-message"
+  (cancel)="manejarEscape($event)"
+>
+
+  <div class="dialog-icon">
+
+    <img src="icons/trash-2.svg" alt="">
+
+  </div>
+
+  <h2 id="confirm-dialog-title">
+    {{ titulo() }}
+  </h2>
+
+  <p id="confirm-dialog-message">
+    {{ mensaje() }}
+  </p>
+
+  <div class="dialog-actions">
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      [disabled]="procesando()"
+      (click)="cerrar()"
+      autofocus
+    >
+      Cancelar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-danger"
+      [disabled]="procesando()"
+      (click)="aceptar()"
+    >
+
+      {{ procesando() ? 'Procesando...' : textoConfirmar() }}
+
+    </button>
+
+  </div>
+
+</dialog>

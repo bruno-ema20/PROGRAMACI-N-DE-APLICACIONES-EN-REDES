@@ -1,0 +1,361 @@
+
+<section class="module-page">
+
+  <a routerLink="/medicos" class="back-link">
+
+    <img src="icons/arrow-left.svg" alt="">
+
+    Volver a médicos
+
+  </a>
+
+  <div class="page-heading">
+
+    <div>
+
+      <span class="page-eyebrow">
+        ADMINISTRACIÓN
+      </span>
+
+      <h2>
+
+        {{ editando() ? 'Editar médico' : 'Registrar médico' }}
+
+      </h2>
+
+      <p>
+
+        @if (editando()) {
+          Actualiza la información profesional del médico.
+        } @else {
+          Registra un profesional y crea su cuenta de acceso.
+        }
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <article class="card form-card">
+
+    @if (cargando()) {
+
+      <app-loading mensaje="Cargando información..." />
+
+    } @else if (errorCarga()) {
+
+      <div class="alert alert-error" role="alert">
+        {{ errorCarga() }}
+      </div>
+
+      <a routerLink="/medicos" class="btn btn-secondary">
+        Volver al listado
+      </a>
+
+    } @else {
+
+      @if (error()) {
+
+        <div class="alert alert-error" role="alert">
+          {{ error() }}
+        </div>
+
+      }
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="guardar()"
+        novalidate
+      >
+
+        <fieldset [disabled]="guardando()">
+
+          <h3 class="form-section-title">
+            Información profesional
+          </h3>
+
+          <p class="form-section-description">
+            Los campos marcados con * son obligatorios.
+          </p>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label for="nombre">
+                Nombre <span class="required-mark">*</span>
+              </label>
+
+              <input
+                id="nombre"
+                type="text"
+                formControlName="nombre"
+                maxlength="80"
+                placeholder="Ej. Carlos"
+              >
+
+              @if (mensajeCampo('nombre')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('nombre') }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="apellido">
+                Apellido <span class="required-mark">*</span>
+              </label>
+
+              <input
+                id="apellido"
+                type="text"
+                formControlName="apellido"
+                maxlength="80"
+                placeholder="Ej. García"
+              >
+
+              @if (mensajeCampo('apellido')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('apellido') }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="especialidad">
+                Especialidad <span class="required-mark">*</span>
+              </label>
+
+              <input
+                id="especialidad"
+                type="text"
+                formControlName="especialidad"
+                maxlength="100"
+                placeholder="Ej. Cardiología"
+              >
+
+              @if (mensajeCampo('especialidad')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('especialidad') }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="registroProfesional">
+                Registro profesional
+                <span class="required-mark">*</span>
+              </label>
+
+              <input
+                id="registroProfesional"
+                type="text"
+                formControlName="registroProfesional"
+                maxlength="30"
+                placeholder="Ej. MED-001"
+              >
+
+              @if (mensajeCampo('registroProfesional')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('registroProfesional') }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="telefono">Teléfono</label>
+
+              <input
+                id="telefono"
+                type="tel"
+                formControlName="telefono"
+                maxlength="20"
+                placeholder="Ej. 0981000000"
+              >
+
+              @if (mensajeCampo('telefono')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('telefono') }}
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+          <hr class="form-divider">
+
+          <h3 class="form-section-title">
+            Cuenta de acceso
+          </h3>
+
+          @if (editando()) {
+
+            <div class="alert alert-info">
+
+              Las credenciales de acceso no se modifican
+              desde este formulario.
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="username-edicion">Usuario</label>
+
+              <input
+                id="username-edicion"
+                type="text"
+                formControlName="username"
+              >
+
+            </div>
+
+          } @else {
+
+            <p class="form-section-description">
+
+              El usuario recibirá automáticamente el rol MEDICO.
+
+            </p>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+
+                <label for="username">
+                  Usuario <span class="required-mark">*</span>
+                </label>
+
+                <input
+                  id="username"
+                  type="text"
+                  formControlName="username"
+                  maxlength="50"
+                  autocomplete="off"
+                  placeholder="Ej. dr.garcia"
+                >
+
+                <span class="form-hint">
+                  Mínimo 4 caracteres.
+                </span>
+
+                @if (mensajeCampo('username')) {
+
+                  <span class="field-error">
+                    {{ mensajeCampo('username') }}
+                  </span>
+
+                }
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="password">
+                  Contraseña <span class="required-mark">*</span>
+                </label>
+
+                <div class="password-wrapper">
+
+                  <input
+                    id="password"
+                    [type]="mostrarPassword() ? 'text' : 'password'"
+                    formControlName="password"
+                    maxlength="72"
+                    autocomplete="new-password"
+                    placeholder="Contraseña segura"
+                  >
+
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    [attr.aria-label]="mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                    (click)="mostrarPassword.set(!mostrarPassword())"
+                  >
+
+                    <img
+                      [src]="mostrarPassword() ? 'icons/eye-off.svg' : 'icons/eye.svg'"
+                      alt=""
+                    >
+
+                  </button>
+
+                </div>
+
+                <span class="form-hint">
+                  Mínimo 8 caracteres.
+                </span>
+
+                @if (mensajeCampo('password')) {
+
+                  <span class="field-error">
+                    {{ mensajeCampo('password') }}
+                  </span>
+
+                }
+
+              </div>
+
+            </div>
+
+          }
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              [disabled]="guardando()"
+              routerLink="/medicos"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="guardando()"
+            >
+
+              @if (guardando()) {
+
+                Guardando...
+
+              } @else {
+
+                {{ editando() ? 'Guardar cambios' : 'Registrar médico' }}
+
+              }
+
+            </button>
+
+          </div>
+
+        </fieldset>
+
+      </form>
+
+    }
+
+  </article>
+
+</section>

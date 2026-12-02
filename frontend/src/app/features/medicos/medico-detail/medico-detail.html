@@ -1,0 +1,197 @@
+
+<section class="module-page">
+
+  <a routerLink="/medicos" class="back-link">
+
+    <img src="icons/arrow-left.svg" alt="">
+
+    Volver a médicos
+
+  </a>
+
+  <div class="page-heading">
+
+    <div>
+
+      <span class="page-eyebrow">
+        INFORMACIÓN PROFESIONAL
+      </span>
+
+      <h2>Detalle del médico</h2>
+
+      <p>
+        Consulta los datos del profesional y su cuenta.
+      </p>
+
+    </div>
+
+    @if (medico(); as datos) {
+
+      @if (!error() && !cargando()) {
+
+        <a
+          [routerLink]="['/medicos', datos.id, 'editar']"
+          class="btn btn-primary"
+        >
+
+          <img src="icons/pencil.svg" alt="">
+
+          Editar médico
+
+        </a>
+
+      }
+
+    }
+
+  </div>
+
+  @if (cargando()) {
+
+    <article class="card">
+
+      <app-loading mensaje="Cargando médico..." />
+
+    </article>
+
+  } @else if (error()) {
+
+    <article class="card module-error">
+
+      <div class="alert alert-error" role="alert">
+        {{ error() }}
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="cargarMedico()"
+      >
+        Reintentar
+      </button>
+
+    </article>
+
+  } @else if (medico(); as datos) {
+
+    <article class="card detail-card">
+
+      <div class="profile-header">
+
+        <div class="profile-avatar">
+
+          {{ datos.nombre.charAt(0) }}
+          {{ datos.apellido.charAt(0) }}
+
+        </div>
+
+        <div class="profile-information">
+
+          <h3>
+            {{ datos.nombre }} {{ datos.apellido }}
+          </h3>
+
+          <p>{{ datos.especialidad }}</p>
+
+          <span
+            class="account-status"
+            [class.active]="datos.activo"
+            [class.inactive]="!datos.activo"
+          >
+
+            {{ datos.activo ? 'Activo' : 'Inactivo' }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+      <hr class="form-divider">
+
+      <h3 class="form-section-title">
+        Datos profesionales
+      </h3>
+
+      <dl class="detail-grid">
+
+        <div class="detail-item">
+
+          <dt>Identificador</dt>
+          <dd>{{ datos.id }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Nombre completo</dt>
+          <dd>{{ datos.nombre }} {{ datos.apellido }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Especialidad</dt>
+          <dd>{{ datos.especialidad }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Registro profesional</dt>
+          <dd>{{ datos.registroProfesional }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Teléfono</dt>
+          <dd>{{ datos.telefono || 'No registrado' }}</dd>
+
+        </div>
+
+      </dl>
+
+      <hr class="form-divider">
+
+      <h3 class="form-section-title">
+        Cuenta de acceso
+      </h3>
+
+      <dl class="detail-grid">
+
+        <div class="detail-item">
+
+          <dt>Identificador de usuario</dt>
+          <dd>{{ datos.usuarioId }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Nombre de usuario</dt>
+          <dd>{{ datos.username }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Rol</dt>
+          <dd>Médico</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Estado de la cuenta</dt>
+          <dd>{{ datos.activo ? 'Activa' : 'Inactiva' }}</dd>
+
+        </div>
+
+      </dl>
+
+    </article>
+
+  }
+
+</section>

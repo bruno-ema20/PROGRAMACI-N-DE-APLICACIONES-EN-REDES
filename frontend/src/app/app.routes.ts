@@ -21,6 +21,11 @@ import {
   Placeholder
 } from './shared/components/placeholder/placeholder';
 import { Dashboard } from './features/dashboard/dashboard';
+import { MedicoList } from './features/medicos/medico-list/medico-list';
+
+import { MedicoForm } from './features/medicos/medico-form/medico-form';
+
+import { MedicoDetail } from './features/medicos/medico-detail/medico-detail';
 export const routes: Routes = [
 
   {
@@ -54,28 +59,28 @@ export const routes: Routes = [
 
       {
         path: 'medicos',
-        component: Placeholder,
+        component: MedicoList,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Médicos' }
       },
 
       {
         path: 'medicos/nuevo',
-        component: Placeholder,
+        component: MedicoForm,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Registrar médico' }
       },
 
       {
         path: 'medicos/:id/editar',
-        component: Placeholder,
+        component: MedicoForm,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Editar médico' }
       },
 
       {
         path: 'medicos/:id',
-        component: Placeholder,
+        component: MedicoDetail,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Detalle del médico' }
       },

@@ -1,0 +1,55 @@
+
+:host {
+  display: block;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 1000px;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+}
+
+.password-toggle img {
+  width: 19px;
+  height: 19px;
+  opacity: 0.65;
+}
+
+input:disabled {
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+
+  .form-card {
+    padding: 18px;
+  }
+
+}

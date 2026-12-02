@@ -1,0 +1,13 @@
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.card {
+  min-width: 0;
+}
+
+.data-table td:last-child {
+  white-space: nowrap;
+}
