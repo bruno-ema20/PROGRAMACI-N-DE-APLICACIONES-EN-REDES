@@ -26,6 +26,11 @@ import { MedicoList } from './features/medicos/medico-list/medico-list';
 import { MedicoForm } from './features/medicos/medico-form/medico-form';
 
 import { MedicoDetail } from './features/medicos/medico-detail/medico-detail';
+import { PacienteList } from './features/pacientes/paciente-list/paciente-list';
+
+import { PacienteForm } from './features/pacientes/paciente-form/paciente-form';
+
+import { PacienteDetail } from './features/pacientes/paciente-detail/paciente-detail';
 export const routes: Routes = [
 
   {
@@ -89,28 +94,28 @@ export const routes: Routes = [
 
       {
         path: 'pacientes',
-        component: Placeholder,
+        component: PacienteList,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Pacientes' }
       },
 
       {
         path: 'pacientes/nuevo',
-        component: Placeholder,
+        component: PacienteForm,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Registrar paciente' }
       },
 
       {
         path: 'pacientes/:id/editar',
-        component: Placeholder,
+        component: PacienteForm,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Editar paciente' }
       },
 
       {
         path: 'pacientes/:id',
-        component: Placeholder,
+        component: PacienteDetail,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Detalle del paciente' }
       },

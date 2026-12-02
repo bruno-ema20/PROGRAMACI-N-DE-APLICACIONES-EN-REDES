@@ -1,0 +1,269 @@
+
+<section class="module-page">
+
+  <div class="page-heading">
+
+    <div>
+
+      <span class="page-eyebrow">
+        ADMINISTRACIÓN
+      </span>
+
+      <h2>Gestión de pacientes</h2>
+
+      <p>
+        Administra la información de los pacientes registrados.
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/pacientes/nuevo"
+      class="btn btn-primary"
+    >
+
+      <img src="icons/plus.svg" alt="">
+
+      Nuevo paciente
+
+    </a>
+
+  </div>
+
+  @if (exito()) {
+
+    <div class="alert alert-success" role="status">
+      {{ exito() }}
+    </div>
+
+  }
+
+  @if (errorOperacion()) {
+
+    <div class="alert alert-error" role="alert">
+      {{ errorOperacion() }}
+    </div>
+
+  }
+
+  <article class="card">
+
+    @if (cargando()) {
+
+      <app-loading mensaje="Cargando pacientes..." />
+
+    } @else if (error()) {
+
+      <div class="module-error">
+
+        <div class="alert alert-error" role="alert">
+          {{ error() }}
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="cargarPacientes()"
+        >
+          Reintentar
+        </button>
+
+      </div>
+
+    } @else {
+
+      <div class="list-toolbar">
+
+        <div class="search-box">
+
+          <img src="icons/search.svg" alt="">
+
+          <input
+            type="search"
+            placeholder="Buscar paciente..."
+            aria-label="Buscar paciente"
+            [value]="busqueda()"
+            (input)="actualizarBusqueda($event)"
+          >
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cargarPacientes()"
+        >
+
+          <img src="icons/refresh-cw.svg" alt="">
+
+          Actualizar
+
+        </button>
+
+      </div>
+
+      <p class="result-count">
+
+        {{ pacientesFiltrados().length }}
+        de {{ pacientes().length }} pacientes
+
+      </p>
+
+      @if (pacientes().length === 0) {
+
+        <app-empty-state
+          titulo="No hay pacientes registrados"
+          mensaje="Registra el primer paciente para comenzar."
+        />
+
+      } @else if (pacientesFiltrados().length === 0) {
+
+        <app-empty-state
+          titulo="No se encontraron resultados"
+          mensaje="Intenta buscar con otro nombre o número de cédula."
+        />
+
+        <div class="center-actions">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="limpiarBusqueda()"
+          >
+            Limpiar búsqueda
+          </button>
+
+        </div>
+
+      } @else {
+
+        <div class="table-container">
+
+          <table class="data-table">
+
+            <thead>
+
+              <tr>
+                <th>Paciente</th>
+                <th>Cédula</th>
+                <th>Teléfono</th>
+                <th>Edad</th>
+                <th>Acciones</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (
+                paciente of pacientesFiltrados();
+                track paciente.id
+              ) {
+
+                <tr>
+
+                  <td>
+
+                    <div class="person-cell">
+
+                      <div class="person-avatar">
+
+                        {{ paciente.nombre.charAt(0) }}
+                        {{ paciente.apellido.charAt(0) }}
+
+                      </div>
+
+                      <strong>
+
+                        {{ paciente.nombre }}
+                        {{ paciente.apellido }}
+
+                      </strong>
+
+                    </div>
+
+                  </td>
+
+                  <td>{{ paciente.cedula }}</td>
+
+                  <td>{{ paciente.telefono }}</td>
+
+                  <td>
+
+                    {{ calcularEdad(paciente.fechaNacimiento) }}
+                    años
+
+                  </td>
+
+                  <td>
+
+                    <div class="table-actions">
+
+                      <a
+                        [routerLink]="['/pacientes', paciente.id]"
+                        class="icon-action"
+                        title="Ver detalle"
+                        [attr.aria-label]="'Ver paciente ' + paciente.nombre"
+                      >
+
+                        <img src="icons/eye.svg" alt="">
+
+                      </a>
+
+                      <a
+                        [routerLink]="['/pacientes', paciente.id, 'editar']"
+                        class="icon-action"
+                        title="Editar"
+                        [attr.aria-label]="'Editar paciente ' + paciente.nombre"
+                      >
+
+                        <img src="icons/pencil.svg" alt="">
+
+                      </a>
+
+                      <button
+                        type="button"
+                        class="icon-action danger-action"
+                        title="Eliminar"
+                        [attr.aria-label]="'Eliminar paciente ' + paciente.nombre"
+                        (click)="solicitarEliminacion(paciente)"
+                      >
+
+                        <img src="icons/trash-2.svg" alt="">
+
+                      </button>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+    }
+
+  </article>
+
+</section>
+
+@if (pacienteSeleccionado(); as paciente) {
+
+  <app-confirm-dialog
+    titulo="¿Eliminar paciente?"
+    [mensaje]="'Se eliminará a ' + paciente.nombre + ' ' + paciente.apellido + '. Esta operación no se puede deshacer.'"
+    textoConfirmar="Eliminar paciente"
+    [procesando]="eliminando()"
+    (confirmar)="confirmarEliminacion()"
+    (cancelar)="cancelarEliminacion()"
+  />
+
+}

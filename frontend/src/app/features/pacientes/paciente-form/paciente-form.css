@@ -1,0 +1,28 @@
+
+:host {
+  display: block;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 1000px;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+input[type="date"] {
+  min-height: 44px;
+}
+
+@media (max-width: 600px) {
+
+  .form-card {
+    padding: 18px;
+  }
+
+}

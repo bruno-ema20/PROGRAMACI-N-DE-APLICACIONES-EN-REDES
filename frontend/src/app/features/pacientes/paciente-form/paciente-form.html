@@ -1,0 +1,263 @@
+
+<section class="module-page">
+
+  <a routerLink="/pacientes" class="back-link">
+
+    <img src="icons/arrow-left.svg" alt="">
+
+    Volver a pacientes
+
+  </a>
+
+  <div class="page-heading">
+
+    <div>
+
+      <span class="page-eyebrow">
+        ADMINISTRACIÓN
+      </span>
+
+      <h2>
+
+        {{ editando() ? 'Editar paciente' : 'Registrar paciente' }}
+
+      </h2>
+
+      <p>
+
+        @if (editando()) {
+
+          Actualiza la información personal del paciente.
+
+        } @else {
+
+          Completa los datos del nuevo paciente.
+
+        }
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <article class="card form-card">
+
+    @if (cargando()) {
+
+      <app-loading mensaje="Cargando información..." />
+
+    } @else if (errorCarga()) {
+
+      <div class="alert alert-error" role="alert">
+        {{ errorCarga() }}
+      </div>
+
+      <a routerLink="/pacientes" class="btn btn-secondary">
+        Volver al listado
+      </a>
+
+    } @else {
+
+      @if (error()) {
+
+        <div class="alert alert-error" role="alert">
+          {{ error() }}
+        </div>
+
+      }
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="guardar()"
+        novalidate
+      >
+
+        <fieldset [disabled]="guardando()">
+
+          <h3 class="form-section-title">
+            Datos personales
+          </h3>
+
+          <p class="form-section-description">
+            Todos los campos son obligatorios.
+          </p>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label for="nombre">
+
+                Nombre <span class="required-mark">*</span>
+
+              </label>
+
+              <input
+                id="nombre"
+                type="text"
+                formControlName="nombre"
+                maxlength="80"
+                placeholder="Ej. María"
+              >
+
+              @if (mensajeCampo('nombre')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('nombre') }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="apellido">
+
+                Apellido <span class="required-mark">*</span>
+
+              </label>
+
+              <input
+                id="apellido"
+                type="text"
+                formControlName="apellido"
+                maxlength="80"
+                placeholder="Ej. González"
+              >
+
+              @if (mensajeCampo('apellido')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('apellido') }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="cedula">
+
+                Cédula <span class="required-mark">*</span>
+
+              </label>
+
+              <input
+                id="cedula"
+                type="text"
+                formControlName="cedula"
+                maxlength="20"
+                placeholder="Ej. 9000001"
+              >
+
+              @if (mensajeCampo('cedula')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('cedula') }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="telefono">
+
+                Teléfono <span class="required-mark">*</span>
+
+              </label>
+
+              <input
+                id="telefono"
+                type="tel"
+                formControlName="telefono"
+                maxlength="20"
+                placeholder="Ej. 0981000000"
+              >
+
+              @if (mensajeCampo('telefono')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('telefono') }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="fechaNacimiento">
+
+                Fecha de nacimiento
+                <span class="required-mark">*</span>
+
+              </label>
+
+              <input
+                id="fechaNacimiento"
+                type="date"
+                formControlName="fechaNacimiento"
+                [max]="fechaMaxima"
+              >
+
+              <span class="form-hint">
+                No puede ser posterior a la fecha actual.
+              </span>
+
+              @if (mensajeCampo('fechaNacimiento')) {
+
+                <span class="field-error">
+                  {{ mensajeCampo('fechaNacimiento') }}
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              routerLink="/pacientes"
+              [disabled]="guardando()"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="guardando()"
+            >
+
+              @if (guardando()) {
+
+                Guardando...
+
+              } @else {
+
+                {{ editando() ? 'Guardar cambios' : 'Registrar paciente' }}
+
+              }
+
+            </button>
+
+          </div>
+
+        </fieldset>
+
+      </form>
+
+    }
+
+  </article>
+
+</section>

@@ -1,0 +1,165 @@
+
+<section class="module-page">
+
+  <a routerLink="/pacientes" class="back-link">
+
+    <img src="icons/arrow-left.svg" alt="">
+
+    Volver a pacientes
+
+  </a>
+
+  <div class="page-heading">
+
+    <div>
+
+      <span class="page-eyebrow">
+        INFORMACIÓN PERSONAL
+      </span>
+
+      <h2>Detalle del paciente</h2>
+
+      <p>
+        Consulta la información personal del paciente.
+      </p>
+
+    </div>
+
+    @if (paciente(); as datos) {
+
+      @if (!error() && !cargando()) {
+
+        <a
+          [routerLink]="['/pacientes', datos.id, 'editar']"
+          class="btn btn-primary"
+        >
+
+          <img src="icons/pencil.svg" alt="">
+
+          Editar paciente
+
+        </a>
+
+      }
+
+    }
+
+  </div>
+
+  @if (cargando()) {
+
+    <article class="card">
+
+      <app-loading mensaje="Cargando paciente..." />
+
+    </article>
+
+  } @else if (error()) {
+
+    <article class="card module-error">
+
+      <div class="alert alert-error" role="alert">
+        {{ error() }}
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="cargarPaciente()"
+      >
+        Reintentar
+      </button>
+
+    </article>
+
+  } @else if (paciente(); as datos) {
+
+    <article class="card detail-card">
+
+      <div class="profile-header">
+
+        <div class="profile-avatar">
+
+          {{ datos.nombre.charAt(0) }}
+          {{ datos.apellido.charAt(0) }}
+
+        </div>
+
+        <div class="profile-information">
+
+          <h3>
+            {{ datos.nombre }} {{ datos.apellido }}
+          </h3>
+
+          <p>Paciente registrado</p>
+
+        </div>
+
+      </div>
+
+      <hr class="form-divider">
+
+      <h3 class="form-section-title">
+        Datos personales
+      </h3>
+
+      <dl class="detail-grid">
+
+        <div class="detail-item">
+
+          <dt>Identificador</dt>
+          <dd>{{ datos.id }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Nombre completo</dt>
+
+          <dd>
+            {{ datos.nombre }} {{ datos.apellido }}
+          </dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Cédula de identidad</dt>
+          <dd>{{ datos.cedula }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Teléfono</dt>
+          <dd>{{ datos.telefono }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Fecha de nacimiento</dt>
+
+          <dd>
+            {{ formatearFecha(datos.fechaNacimiento) }}
+          </dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Edad</dt>
+
+          <dd>
+            {{ calcularEdad(datos.fechaNacimiento) }} años
+          </dd>
+
+        </div>
+
+      </dl>
+
+    </article>
+
+  }
+
+</section>
