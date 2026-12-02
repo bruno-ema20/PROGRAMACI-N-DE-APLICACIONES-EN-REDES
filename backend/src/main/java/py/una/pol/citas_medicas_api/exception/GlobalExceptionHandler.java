@@ -10,7 +10,9 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -253,4 +255,47 @@ public class GlobalExceptionHandler {
                 .status(status)
                 .body(response);
     }
+
+@ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+public ResponseEntity<ApiError> handleUnsupportedMediaType(
+        HttpMediaTypeNotSupportedException ex,
+        HttpServletRequest request
+) {
+
+    return buildResponse(
+            HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+            "El formato del contenido enviado no es compatible",
+            request,
+            Map.of()
+    );
+}
+
+@ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+public ResponseEntity<ApiError> handleNotAcceptable(
+        HttpMediaTypeNotAcceptableException ex,
+        HttpServletRequest request
+) {
+
+    return buildResponse(
+            HttpStatus.NOT_ACCEPTABLE,
+            "El formato de respuesta solicitado no está disponible",
+            request,
+            Map.of()
+    );
+}
+
+@ExceptionHandler(MissingServletRequestParameterException.class)
+public ResponseEntity<ApiError> handleMissingParameter(
+        MissingServletRequestParameterException ex,
+        HttpServletRequest request
+) {
+
+    return buildResponse(
+            HttpStatus.BAD_REQUEST,
+            "Falta un parámetro obligatorio",
+            request,
+            Map.of()
+    );
+}
+
 }
