@@ -1,0 +1,560 @@
+
+<section class="dashboard">
+
+  <div class="dashboard-heading">
+
+    <div>
+
+      <span class="eyebrow">
+        PANEL DE CONTROL
+      </span>
+
+      <h2>
+        Bienvenido, {{ session.usuario()?.username }}
+      </h2>
+
+      <p>
+        @if (session.esAdmin()) {
+          Consulta el resumen general de la actividad médica.
+        } @else {
+          Consulta el resumen de tus citas médicas.
+        }
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      [disabled]="cargando()"
+      (click)="cargarDatos()"
+    >
+
+      <img src="icons/refresh-cw.svg" alt="">
+
+      Actualizar
+
+    </button>
+
+  </div>
+
+  @if (cargando()) {
+
+    <div class="card">
+
+      <app-loading
+        mensaje="Cargando panel de control..."
+      />
+
+    </div>
+
+  } @else if (error()) {
+
+    <div class="card dashboard-error">
+
+      <div class="alert alert-error" role="alert">
+
+        {{ error() }}
+
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="cargarDatos()"
+      >
+
+        <img src="icons/refresh-cw.svg" alt="">
+
+        Reintentar
+
+      </button>
+
+    </div>
+
+  } @else {
+
+    <div class="stats-grid">
+
+      @if (session.esAdmin()) {
+
+        <article class="stat-card">
+
+          <div class="stat-icon teal">
+            <img src="icons/stethoscope.svg" alt="">
+          </div>
+
+          <span class="stat-label">
+            Total de médicos
+          </span>
+
+          <strong class="stat-value">
+            {{ totalMedicos() }}
+          </strong>
+
+          <a routerLink="/medicos" class="stat-link">
+            Ver médicos
+          </a>
+
+        </article>
+
+        <article class="stat-card">
+
+          <div class="stat-icon blue">
+            <img src="icons/users.svg" alt="">
+          </div>
+
+          <span class="stat-label">
+            Total de pacientes
+          </span>
+
+          <strong class="stat-value">
+            {{ totalPacientes() }}
+          </strong>
+
+          <a routerLink="/pacientes" class="stat-link">
+            Ver pacientes
+          </a>
+
+        </article>
+
+      } @else {
+
+        <article class="stat-card">
+
+          <div class="stat-icon teal">
+            <img src="icons/calendar-days.svg" alt="">
+          </div>
+
+          <span class="stat-label">
+            Mis citas
+          </span>
+
+          <strong class="stat-value">
+            {{ totalCitas() }}
+          </strong>
+
+          <a routerLink="/mis-citas" class="stat-link">
+            Ver mis citas
+          </a>
+
+        </article>
+
+        <article class="stat-card">
+
+          <div class="stat-icon blue">
+            <img src="icons/calendar-days.svg" alt="">
+          </div>
+
+          <span class="stat-label">
+            Citas de hoy
+          </span>
+
+          <strong class="stat-value">
+            {{ citasHoy() }}
+          </strong>
+
+          <span class="stat-description">
+            Todos los estados
+          </span>
+
+        </article>
+
+      }
+
+      <article class="stat-card">
+
+        <div class="stat-icon orange">
+          <img src="icons/clock.svg" alt="">
+        </div>
+
+        <span class="stat-label">
+          Citas pendientes
+        </span>
+
+        <strong class="stat-value">
+          {{ citasPendientes() }}
+        </strong>
+
+        <span class="stat-description">
+          Pendientes de atención
+        </span>
+
+      </article>
+
+      <article class="stat-card">
+
+        <div class="stat-icon green">
+          <img src="icons/check-circle.svg" alt="">
+        </div>
+
+        <span class="stat-label">
+          Citas atendidas
+        </span>
+
+        <strong class="stat-value">
+          {{ citasAtendidas() }}
+        </strong>
+
+        <span class="stat-description">
+          Consultas finalizadas
+        </span>
+
+      </article>
+
+    </div>
+
+    <div class="dashboard-middle">
+
+      <article class="card distribution-card">
+
+        <div class="section-heading">
+
+          <div>
+
+            <h3>Estado de las citas</h3>
+
+            <p>Distribución general por estado</p>
+
+          </div>
+
+          <span class="total-label">
+            {{ totalCitas() }} citas
+          </span>
+
+        </div>
+
+        <div class="distribution-item">
+
+          <div class="distribution-label">
+
+            <span>
+              <i class="dot pending"></i>
+              Pendientes
+            </span>
+
+            <strong>
+              {{ citasPendientes() }}
+              ({{ porcentajePendientes() }}%)
+            </strong>
+
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Citas pendientes"
+            [attr.aria-valuenow]="porcentajePendientes()"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+
+            <div
+              class="progress-fill pending"
+              [style.width.%]="porcentajePendientes()"
+            ></div>
+
+          </div>
+
+        </div>
+
+        <div class="distribution-item">
+
+          <div class="distribution-label">
+
+            <span>
+              <i class="dot attended"></i>
+              Atendidas
+            </span>
+
+            <strong>
+              {{ citasAtendidas() }}
+              ({{ porcentajeAtendidas() }}%)
+            </strong>
+
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Citas atendidas"
+            [attr.aria-valuenow]="porcentajeAtendidas()"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+
+            <div
+              class="progress-fill attended"
+              [style.width.%]="porcentajeAtendidas()"
+            ></div>
+
+          </div>
+
+        </div>
+
+        <div class="distribution-item">
+
+          <div class="distribution-label">
+
+            <span>
+              <i class="dot cancelled"></i>
+              Canceladas
+            </span>
+
+            <strong>
+              {{ citasCanceladas() }}
+              ({{ porcentajeCanceladas() }}%)
+            </strong>
+
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Citas canceladas"
+            [attr.aria-valuenow]="porcentajeCanceladas()"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+
+            <div
+              class="progress-fill cancelled"
+              [style.width.%]="porcentajeCanceladas()"
+            ></div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="card quick-actions">
+
+        <div class="section-heading">
+
+          <div>
+            <h3>Accesos rápidos</h3>
+            <p>Operaciones frecuentes</p>
+          </div>
+
+        </div>
+
+        @if (session.esAdmin()) {
+
+          <a routerLink="/citas/nueva" class="quick-link">
+
+            <div class="quick-icon">
+              <img src="icons/calendar-plus.svg" alt="">
+            </div>
+
+            <div class="quick-text">
+              <strong>Nueva cita</strong>
+              <span>Agendar una consulta médica</span>
+            </div>
+
+            <img
+              class="chevron"
+              src="icons/chevron-right.svg"
+              alt=""
+            >
+
+          </a>
+
+          <a routerLink="/pacientes/nuevo" class="quick-link">
+
+            <div class="quick-icon">
+              <img src="icons/users.svg" alt="">
+            </div>
+
+            <div class="quick-text">
+              <strong>Nuevo paciente</strong>
+              <span>Registrar un paciente</span>
+            </div>
+
+            <img
+              class="chevron"
+              src="icons/chevron-right.svg"
+              alt=""
+            >
+
+          </a>
+
+          <a routerLink="/medicos/nuevo" class="quick-link">
+
+            <div class="quick-icon">
+              <img src="icons/stethoscope.svg" alt="">
+            </div>
+
+            <div class="quick-text">
+              <strong>Nuevo médico</strong>
+              <span>Registrar un profesional</span>
+            </div>
+
+            <img
+              class="chevron"
+              src="icons/chevron-right.svg"
+              alt=""
+            >
+
+          </a>
+
+        } @else {
+
+          <a routerLink="/mis-citas" class="quick-link">
+
+            <div class="quick-icon">
+              <img src="icons/calendar-days.svg" alt="">
+            </div>
+
+            <div class="quick-text">
+              <strong>Consultar mis citas</strong>
+              <span>Ver mi agenda médica</span>
+            </div>
+
+            <img
+              class="chevron"
+              src="icons/chevron-right.svg"
+              alt=""
+            >
+
+          </a>
+
+        }
+
+      </article>
+
+    </div>
+
+    <article class="card appointments-card">
+
+      <div class="section-heading">
+
+        <div>
+
+          <h3>Próximas citas</h3>
+
+          <p>Consultas pendientes programadas</p>
+
+        </div>
+
+        <a
+          [routerLink]="rutaCitas()"
+          class="btn btn-secondary"
+        >
+          Ver todas
+        </a>
+
+      </div>
+
+      @if (proximasCitas().length === 0) {
+
+        <app-empty-state
+          titulo="No hay próximas citas"
+          mensaje="No existen consultas pendientes programadas para los próximos horarios."
+        />
+
+      } @else {
+
+        <div class="table-container">
+
+          <table class="data-table">
+
+            <thead>
+
+              <tr>
+
+                <th>Paciente</th>
+
+                @if (session.esAdmin()) {
+                  <th>Médico</th>
+                }
+
+                <th>Fecha y hora</th>
+                <th>Estado</th>
+                <th>Acción</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (cita of proximasCitas(); track cita.id) {
+
+                <tr>
+
+                  <td>
+
+                    <strong>
+                      {{ cita.pacienteNombre }}
+                      {{ cita.pacienteApellido }}
+                    </strong>
+
+                  </td>
+
+                  @if (session.esAdmin()) {
+
+                    <td>
+
+                      {{ cita.medicoNombre }}
+                      {{ cita.medicoApellido }}
+
+                      <span class="table-secondary">
+                        {{ cita.medicoEspecialidad }}
+                      </span>
+
+                    </td>
+
+                  }
+
+                  <td class="date-cell">
+
+                    {{ cita.fechaHora | date:'dd/MM/yyyy' }}
+
+                    <span class="table-secondary">
+                      {{ cita.fechaHora | date:'HH:mm' }}
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    <app-status-badge
+                      [estado]="cita.estado"
+                    />
+
+                  </td>
+
+                  <td>
+
+                    <a
+                      [routerLink]="['/citas', cita.id]"
+                      class="view-link"
+                      aria-label="Ver detalle de la cita"
+                    >
+
+                      <img src="icons/eye.svg" alt="">
+
+                      Ver
+
+                    </a>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+    </article>
+
+  }
+
+</section>

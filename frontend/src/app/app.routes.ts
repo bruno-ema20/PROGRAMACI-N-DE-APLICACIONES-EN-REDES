@@ -20,7 +20,7 @@ import {
 import {
   Placeholder
 } from './shared/components/placeholder/placeholder';
-
+import { Dashboard } from './features/dashboard/dashboard';
 export const routes: Routes = [
 
   {
@@ -46,7 +46,7 @@ export const routes: Routes = [
 
       {
         path: 'dashboard',
-        component: Placeholder,
+        component: Dashboard,
         data: { title: 'Dashboard' }
       },
 

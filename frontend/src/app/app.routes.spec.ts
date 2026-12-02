@@ -1,6 +1,12 @@
 
 import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
+import { MedicoService } from './core/services/medico.service';
+
+import { PacienteService } from './core/services/paciente.service';
+
+import { CitaService } from './core/services/cita.service';
 import {
   Router,
   provideRouter
@@ -39,11 +45,39 @@ describe('Navegacion y autorizacion', () => {
 
     TestBed.configureTestingModule({
 
-      providers: [
-        provideRouter(routes),
-        provideHttpClient(),
-        provideHttpClientTesting()
-      ]
+      
+providers: [
+
+  provideRouter(routes),
+
+  provideHttpClient(),
+
+  provideHttpClientTesting(),
+
+  {
+    provide: MedicoService,
+    useValue: {
+      listar: () => of([])
+    }
+  },
+
+  {
+    provide: PacienteService,
+    useValue: {
+      listar: () => of([])
+    }
+  },
+
+  {
+    provide: CitaService,
+    useValue: {
+      listar: () => of([]),
+      listarMisCitas: () => of([])
+    }
+  }
+
+]
+
 
     });
 
