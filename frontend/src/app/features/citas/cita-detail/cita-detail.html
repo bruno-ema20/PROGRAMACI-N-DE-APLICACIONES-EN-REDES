@@ -1,0 +1,233 @@
+
+<section class="module-page">
+
+  <a [routerLink]="rutaRegreso()" class="back-link">
+
+    <img src="icons/arrow-left.svg" alt="">
+
+    Volver a citas
+
+  </a>
+
+  <div class="page-heading">
+
+    <div>
+
+      <span class="page-eyebrow">
+        INFORMACIÓN DEL TURNO
+      </span>
+
+      <h2>Detalle de la cita médica</h2>
+
+      <p>Consulta la información y el estado de la cita.</p>
+
+    </div>
+
+  </div>
+
+  @if (exito()) {
+
+    <div class="alert alert-success" role="status">
+      {{ exito() }}
+    </div>
+
+  }
+
+  @if (errorOperacion()) {
+
+    <div class="alert alert-error" role="alert">
+      {{ errorOperacion() }}
+    </div>
+
+  }
+
+  @if (cargando()) {
+
+    <article class="card">
+
+      <app-loading mensaje="Cargando cita médica..." />
+
+    </article>
+
+  } @else if (error()) {
+
+    <article class="card">
+
+      <div class="alert alert-error" role="alert">
+        {{ error() }}
+      </div>
+
+      <button
+        class="btn btn-secondary"
+        (click)="cargarCita()"
+      >
+        Reintentar
+      </button>
+
+    </article>
+
+  } @else if (cita(); as datos) {
+
+    <article class="card detail-card">
+
+      <div class="appointment-header">
+
+        <div class="appointment-icon">
+
+          <img src="icons/calendar-days.svg" alt="">
+
+        </div>
+
+        <div class="appointment-title">
+
+          <h3>Cita médica #{{ datos.id }}</h3>
+
+          <p>{{ formatearFechaHora(datos.fechaHora) }}</p>
+
+        </div>
+
+        <app-status-badge [estado]="datos.estado" />
+
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="detail-grid">
+
+        <div class="detail-item">
+
+          <dt>Médico</dt>
+
+          <dd>
+            {{ datos.medicoNombre }}
+            {{ datos.medicoApellido }}
+          </dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Especialidad</dt>
+
+          <dd>{{ datos.medicoEspecialidad }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Paciente</dt>
+
+          <dd>
+            {{ datos.pacienteNombre }}
+            {{ datos.pacienteApellido }}
+          </dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Fecha y hora</dt>
+
+          <dd>{{ formatearFechaHora(datos.fechaHora) }}</dd>
+
+        </div>
+
+        <div class="detail-item">
+
+          <dt>Duración del turno</dt>
+
+          <dd>30 minutos</dd>
+
+        </div>
+
+      </div>
+
+      <div class="reason-panel">
+
+        <h3>Motivo de consulta</h3>
+
+        <p>{{ datos.motivo }}</p>
+
+      </div>
+
+      @if (datos.estado === 'ATENDIDA') {
+
+        <div class="alert alert-success">
+          Esta cita fue atendida y ya no puede modificarse.
+        </div>
+
+      }
+
+      @if (datos.estado === 'CANCELADA') {
+
+        <div class="alert alert-warning">
+          Esta cita fue cancelada.
+        </div>
+
+      }
+
+      <div class="form-actions appointment-actions">
+
+        @if (datos.estado === 'PENDIENTE') {
+
+          @if (session.esAdmin()) {
+
+            <a
+              class="btn btn-secondary"
+              [routerLink]="['/citas', datos.id, 'editar']"
+            >
+              Reprogramar
+            </a>
+
+            <button
+              class="btn btn-secondary"
+              (click)="solicitarAccion('CANCELADA')"
+            >
+              Cancelar cita
+            </button>
+
+          }
+
+          <button
+            class="btn btn-primary"
+            (click)="solicitarAccion('ATENDIDA')"
+          >
+            Marcar como atendida
+          </button>
+
+        }
+
+        @if (
+          session.esAdmin() &&
+          datos.estado !== 'ATENDIDA'
+        ) {
+
+          <button
+            class="btn btn-danger"
+            (click)="solicitarAccion('ELIMINAR')"
+          >
+            Eliminar cita
+          </button>
+
+        }
+
+      </div>
+
+    </article>
+
+  }
+
+</section>
+
+@if (accion()) {
+
+  <app-confirm-dialog
+    [titulo]="tituloConfirmacion()"
+    mensaje="Confirma la operación. Esta acción no se puede deshacer."
+    textoConfirmar="Confirmar"
+    [procesando]="procesando()"
+    (confirmar)="confirmarAccion()"
+    (cancelar)="cancelarAccion()"
+  />
+
+}

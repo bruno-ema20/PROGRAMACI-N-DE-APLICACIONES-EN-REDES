@@ -53,3 +53,45 @@ export function formatearFecha(
   return `${dia}/${mes}/${anio}`;
 
 }
+
+export function fechaHoraLocalActual(): string {
+
+  const ahora = new Date();
+
+  const hora = String(ahora.getHours())
+    .padStart(2, '0');
+
+  const minuto = String(ahora.getMinutes())
+    .padStart(2, '0');
+
+  const segundo = String(ahora.getSeconds())
+    .padStart(2, '0');
+
+  return `${fechaLocalHoy()}T${hora}:${minuto}:${segundo}`;
+
+}
+
+export function formatearFechaHora(
+  fechaHora: string
+): string {
+
+  const [fecha, hora] = fechaHora.split('T');
+
+  return `${formatearFecha(fecha)} - ${hora.slice(0, 5)}`;
+
+}
+
+export function generarTurnos(): string[] {
+
+  return Array.from({ length: 48 }, (_, indice) => {
+
+    const hora = String(Math.floor(indice / 2))
+      .padStart(2, '0');
+
+    const minuto = indice % 2 === 0 ? '00' : '30';
+
+    return `${hora}:${minuto}`;
+
+  });
+
+}

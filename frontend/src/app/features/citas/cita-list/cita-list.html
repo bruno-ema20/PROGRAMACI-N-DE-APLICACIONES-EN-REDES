@@ -1,0 +1,334 @@
+
+<section class="module-page">
+
+  <div class="page-heading">
+
+    <div>
+
+      <span class="page-eyebrow">
+        GESTIÓN DE TURNOS
+      </span>
+
+      <h2>Gestión de citas médicas</h2>
+
+      <p>
+        Administra y consulta los turnos de atención.
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/citas/nueva"
+      class="btn btn-primary"
+    >
+      <img src="icons/calendar-plus.svg" alt="">
+      Nueva cita
+    </a>
+
+  </div>
+
+  @if (exito()) {
+
+    <div class="alert alert-success" role="status">
+      {{ exito() }}
+    </div>
+
+  }
+
+  @if (errorOperacion()) {
+
+    <div class="alert alert-error" role="alert">
+      {{ errorOperacion() }}
+    </div>
+
+  }
+
+  @if (cargando()) {
+
+    <article class="card">
+      <app-loading mensaje="Cargando citas médicas..." />
+    </article>
+
+  } @else if (error()) {
+
+    <article class="card module-error">
+
+      <div class="alert alert-error" role="alert">
+        {{ error() }}
+      </div>
+
+      <button
+        class="btn btn-primary"
+        (click)="cargarCitas()"
+      >
+        Reintentar
+      </button>
+
+    </article>
+
+  } @else {
+
+    <div class="appointment-stats">
+
+      <button
+        class="card stat-item"
+        (click)="filtroEstado.set('TODAS')"
+      >
+        <span>Total de citas</span>
+        <strong>{{ citas().length }}</strong>
+      </button>
+
+      <button
+        class="card stat-item pending"
+        (click)="filtroEstado.set('PENDIENTE')"
+      >
+        <span>Pendientes</span>
+        <strong>{{ pendientes() }}</strong>
+      </button>
+
+      <button
+        class="card stat-item attended"
+        (click)="filtroEstado.set('ATENDIDA')"
+      >
+        <span>Atendidas</span>
+        <strong>{{ atendidas() }}</strong>
+      </button>
+
+      <button
+        class="card stat-item cancelled"
+        (click)="filtroEstado.set('CANCELADA')"
+      >
+        <span>Canceladas</span>
+        <strong>{{ canceladas() }}</strong>
+      </button>
+
+    </div>
+
+    <article class="card">
+
+      <div class="appointment-filters">
+
+        <div class="form-group">
+
+          <label for="busqueda">Buscar</label>
+
+          <input
+            id="busqueda"
+            type="search"
+            placeholder="Médico, paciente o motivo..."
+            [value]="busqueda()"
+            (input)="actualizarBusqueda($event)"
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="estado">Estado</label>
+
+          <select
+            id="estado"
+            [value]="filtroEstado()"
+            (change)="actualizarEstado($event)"
+          >
+            <option value="TODAS">Todos</option>
+            <option value="PENDIENTE">Pendientes</option>
+            <option value="ATENDIDA">Atendidas</option>
+            <option value="CANCELADA">Canceladas</option>
+          </select>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="fecha">Fecha</label>
+
+          <input
+            id="fecha"
+            type="date"
+            [value]="filtroFecha()"
+            (input)="actualizarFecha($event)"
+          >
+
+        </div>
+
+        <button
+          class="btn btn-secondary"
+          (click)="limpiarFiltros()"
+        >
+          Limpiar
+        </button>
+
+        <button
+          class="btn btn-secondary"
+          (click)="cargarCitas()"
+        >
+          <img src="icons/refresh-cw.svg" alt="">
+          Actualizar
+        </button>
+
+      </div>
+
+      <p class="result-count">
+
+        {{ citasFiltradas().length }}
+        de {{ citas().length }} citas
+
+      </p>
+
+      @if (citasFiltradas().length === 0) {
+
+        <app-empty-state
+          titulo="No hay citas para mostrar"
+          mensaje="Registra una cita o modifica los filtros."
+        />
+
+      } @else {
+
+        <div class="table-container">
+
+          <table class="data-table">
+
+            <thead>
+
+              <tr>
+                <th>Fecha y hora</th>
+                <th>Paciente</th>
+                <th>Médico</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (
+                cita of citasFiltradas();
+                track cita.id
+              ) {
+
+                <tr>
+
+                  <td class="date-cell">
+                    {{ formatearFechaHora(cita.fechaHora) }}
+                  </td>
+
+                  <td>
+                    <strong>
+                      {{ cita.pacienteNombre }}
+                      {{ cita.pacienteApellido }}
+                    </strong>
+                  </td>
+
+                  <td>
+
+                    {{ cita.medicoNombre }}
+                    {{ cita.medicoApellido }}
+
+                    <small class="specialty">
+                      {{ cita.medicoEspecialidad }}
+                    </small>
+
+                  </td>
+
+                  <td class="reason-cell">
+                    {{ cita.motivo }}
+                  </td>
+
+                  <td>
+                    <app-status-badge [estado]="cita.estado" />
+                  </td>
+
+                  <td>
+
+                    <div class="table-actions">
+
+                      <a
+                        class="icon-action"
+                        [routerLink]="['/citas', cita.id]"
+                        title="Ver detalle"
+                        aria-label="Ver detalle de la cita"
+                      >
+                        <img src="icons/eye.svg" alt="">
+                      </a>
+
+                      @if (cita.estado === 'PENDIENTE') {
+
+                        <a
+                          class="icon-action"
+                          [routerLink]="['/citas', cita.id, 'editar']"
+                          title="Reprogramar"
+                          aria-label="Reprogramar cita"
+                        >
+                          <img src="icons/pencil.svg" alt="">
+                        </a>
+
+                        <button
+                          class="icon-action attend-action"
+                          title="Marcar como atendida"
+                          aria-label="Marcar como atendida"
+                          (click)="solicitarAccion(cita, 'ATENDIDA')"
+                        >
+                          <img src="icons/check-circle.svg" alt="">
+                        </button>
+
+                        <button
+                          class="icon-action danger-action"
+                          title="Cancelar cita"
+                          aria-label="Cancelar cita"
+                          (click)="solicitarAccion(cita, 'CANCELADA')"
+                        >
+                          <img src="icons/x.svg" alt="">
+                        </button>
+
+                      }
+
+                      @if (cita.estado !== 'ATENDIDA') {
+
+                        <button
+                          class="icon-action danger-action"
+                          title="Eliminar cita"
+                          aria-label="Eliminar cita"
+                          (click)="solicitarAccion(cita, 'ELIMINAR')"
+                        >
+                          <img src="icons/trash-2.svg" alt="">
+                        </button>
+
+                      }
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+    </article>
+
+  }
+
+</section>
+
+@if (seleccion()) {
+
+  <app-confirm-dialog
+    [titulo]="tituloConfirmacion()"
+    [mensaje]="mensajeConfirmacion()"
+    [textoConfirmar]="textoConfirmar()"
+    [procesando]="procesando()"
+    (confirmar)="confirmarAccion()"
+    (cancelar)="cancelarAccion()"
+  />
+
+}

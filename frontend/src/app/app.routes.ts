@@ -31,6 +31,11 @@ import { PacienteList } from './features/pacientes/paciente-list/paciente-list';
 import { PacienteForm } from './features/pacientes/paciente-form/paciente-form';
 
 import { PacienteDetail } from './features/pacientes/paciente-detail/paciente-detail';
+import { CitaList } from './features/citas/cita-list/cita-list';
+
+import { CitaForm } from './features/citas/cita-form/cita-form';
+
+import { CitaDetail } from './features/citas/cita-detail/cita-detail';
 export const routes: Routes = [
 
   {
@@ -124,21 +129,21 @@ export const routes: Routes = [
 
       {
         path: 'citas',
-        component: Placeholder,
+        component: CitaList,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Citas médicas' }
       },
 
       {
         path: 'citas/nueva',
-        component: Placeholder,
+        component: CitaForm,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Registrar cita' }
       },
 
       {
         path: 'citas/:id/editar',
-        component: Placeholder,
+        component: CitaForm,
         canActivate: [roleGuard(['ADMIN'])],
         data: { title: 'Reprogramar cita' }
       },
@@ -147,7 +152,7 @@ export const routes: Routes = [
 
       {
         path: 'citas/:id',
-        component: Placeholder,
+        component: CitaDetail,
         canActivate: [
           roleGuard(['ADMIN', 'MEDICO'])
         ],

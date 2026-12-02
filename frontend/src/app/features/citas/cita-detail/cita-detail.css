@@ -1,0 +1,77 @@
+
+:host {
+  display: block;
+}
+
+.detail-card {
+  max-width: 1000px;
+}
+
+.appointment-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.appointment-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-lg);
+}
+
+.appointment-icon img {
+  width: 30px;
+  height: 30px;
+}
+
+.appointment-title {
+  flex: 1;
+}
+
+.appointment-title h3 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.appointment-title p {
+  color: var(--color-text-secondary);
+}
+
+.detail-grid {
+  margin: 24px 0;
+}
+
+.reason-panel {
+  background: var(--color-background);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+}
+
+.reason-panel h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.reason-panel p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.appointment-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+
+  .appointment-actions .btn {
+    width: 100%;
+  }
+
+}
